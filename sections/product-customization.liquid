@@ -35,6 +35,9 @@
     assign product_count = product_count | plus: 1
   endfor
 
+  # The selected-design label shows the custom.short_title metafield (e.g. "Alligator"), like the PDP.
+  assign current_short_title = current_product.metafields.custom.short_title.value | default: current_product.title
+
   assign current_variant = current_product.selected_or_first_available_variant
   if current_variant == blank
     assign current_variant = current_product.variants.first
@@ -73,6 +76,13 @@
 
 <style>
 #shopify-section-{{ section.id }} {
+  --product-customization-eyebrow-size: {{ section.settings.eyebrow_font_size }}px;
+  --product-customization-eyebrow-size-mobile: {{ section.settings.eyebrow_font_size_mobile }}px;
+  --product-customization-heading-size: {{ section.settings.heading_font_size }}px;
+  --product-customization-heading-size-mobile: {{ section.settings.heading_font_size_mobile }}px;
+  --product-customization-label-size: {{ section.settings.label_font_size }}px;
+  --product-customization-label-size-mobile: {{ section.settings.label_font_size_mobile }}px;
+  --product-customization-button-size: {{ section.settings.button_font_size }}px;
   padding-top: {{ mobile_padding_top }}px;
   padding-bottom: {{ mobile_padding_bottom }}px;
   {%- if background != blank %}
@@ -135,9 +145,9 @@
 .product-customization__eyebrow p {
   font-family: var(--font-body--family);
   color: #2A2A2A;
-  font-size: 14px;
-  line-height: 16.8px;
-  letter-spacing: 1.12px;
+  font-size: var(--product-customization-eyebrow-size-mobile, 14px);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   font-weight: 400;
   text-transform: uppercase;
 }
@@ -149,9 +159,9 @@
 .product-customization__heading h2 {
   font-family: var(--font-heading--family);
   color: #2a2a2a;
-  font-size: 18px;
-  line-height: 23.4px;
-  letter-spacing: -0.36px;
+  font-size: var(--product-customization-heading-size-mobile, 18px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   font-weight: 400;
 }
 
@@ -166,8 +176,8 @@
 .product-customization__label {
   font-family: var(--font-body--family);
   color: #2A2A2A;
-  font-size: 12px;
-  line-height: 14.4px;
+  font-size: var(--product-customization-label-size-mobile, 12px);
+  line-height: 1.2;
   font-weight: 600;
 }
 
@@ -328,9 +338,9 @@
   background: #2a2a2a;
   font-family: var(--font-body--family);
   color: #ffffff;
-  font-size: 12px;
-  line-height: 14.4px;
-  letter-spacing: 1.8px;
+  font-size: var(--product-customization-button-size, 12px);
+  line-height: 1.2;
+  letter-spacing: 0.15em;
   font-weight: 400;
   text-transform: uppercase;
 }
@@ -363,9 +373,9 @@
   }
 
   .product-customization__eyebrow p {
-    font-size: 20px;
-    line-height: 24px;
-    letter-spacing: 1.6px;
+    font-size: var(--product-customization-eyebrow-size, 16px);
+    line-height: 1.2;
+    letter-spacing: 0.08em;
   }
 
   .product-customization__heading {
@@ -373,9 +383,9 @@
   }
 
   .product-customization__heading h2 {
-    font-size: 34px;
-    line-height: 44.2px;
-    letter-spacing: -0.68px;
+    font-size: var(--product-customization-heading-size, 34px);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
   }
 
   .product-customization fieldset.product-customization__step {
@@ -383,8 +393,8 @@
   }
 
   .product-customization__label {
-    font-size: 16px;
-    line-height: 19.2px;
+    font-size: var(--product-customization-label-size, 16px);
+    line-height: 1.2;
   }
 
   .product-customization__purchase {
@@ -443,7 +453,7 @@
       <fieldset class="product-customization__step" {{ design_block.shopify_attributes }}>
         <legend class="product-customization__label">
           {{- design_heading | escape }}
-          <span class="product-customization__selected" data-design-value>{{ current_product.title | escape }}</span>
+          <span class="product-customization__selected" data-design-value>{{ current_short_title | escape }}</span>
         </legend>
         <div class="product-customization__designs">
           {%- for product in products -%}
@@ -593,6 +603,7 @@
             {
               "id": {{ product.id | json }},
               "title": {{ product.title | json }},
+              "shortTitle": {{ product.metafields.custom.short_title.value | default: product.title | json }},
               "url": {{ product.url | json }},
               "single": {{ product.has_only_default_variant | json }},
               "image": {% if product.featured_media != blank %}{
@@ -733,7 +744,7 @@
           if (thumb?.complete && thumb.naturalWidth) this.placeholderSrc = thumb.currentSrc;
         }
 
-        this.updateText('[data-design-value]', this.product.title);
+        this.updateText('[data-design-value]', this.product.shortTitle || this.product.title);
         this.renderFinishes(variant?.id);
 
         if (variant) {
@@ -988,6 +999,80 @@
       "step": 4,
       "unit": "px",
       "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size",
+      "label": "Eyebrow size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size_mobile",
+      "label": "Eyebrow size (Mobile)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading size (Mobile)",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "label_font_size",
+      "label": "Option label size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_font_size_mobile",
+      "label": "Option label size (Mobile)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button text size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
     }
   ],
   "blocks": [

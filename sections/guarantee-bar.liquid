@@ -9,6 +9,9 @@
 
 <style>
 #shopify-section-{{ section.id }} {
+  --guarantee-bar-title-size: {{ section.settings.title_font_size }}px;
+  --guarantee-bar-text-size: {{ section.settings.text_font_size }}px;
+  --guarantee-bar-link-size: {{ section.settings.link_font_size }}px;
     background: #FFF;
   --gb-padding-top: {{ mobile_padding_top }}px;
   --gb-padding-bottom: {{ mobile_padding_bottom }}px;
@@ -59,9 +62,9 @@
 .guarantee-bar__title h2 {
   font-family: Inter, var(--font-paragraph--family);
   color: #000;
-  font-size: 12px;
-  line-height: 14.063px;
-  letter-spacing: -0.244px;
+  font-size: var(--guarantee-bar-title-size, 12px);
+  line-height: 1.172;
+  letter-spacing: -0.02em;
   font-weight: 500;
   text-transform: uppercase;
   margin: 0;
@@ -69,9 +72,9 @@
 
 .guarantee-bar__text p {
   color: #121212b3;
-  font-size: 13px;
-  line-height: 19.688px;
-  letter-spacing: 0.131px;
+  font-size: var(--guarantee-bar-text-size, 13px);
+  line-height: 1.514;
+  letter-spacing: 0.01em;
   font-weight: 400;
 }
 
@@ -83,9 +86,9 @@
   display: block;
   font-family: var(--font-roboto);
   color: #000;
-  font-size: 11px;
-  line-height: 14.063px;
-  letter-spacing: 0.469px;
+  font-size: var(--guarantee-bar-link-size, 11px);
+  line-height: 1.278;
+  letter-spacing: 0.043em;
   font-weight: 400;
   text-transform: uppercase;
   text-decoration: underline;
@@ -219,6 +222,40 @@
       "step": 2,
       "unit": "px",
       "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "Title size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "text_font_size",
+      "label": "Text size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "link_font_size",
+      "label": "Link size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 11
     }
   ],
   "blocks": [

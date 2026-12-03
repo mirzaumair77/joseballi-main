@@ -85,6 +85,11 @@
 
 <style>
 #shopify-section-{{ section.id }} {
+  --bestseller-heading-size: {{ section.settings.heading_font_size }}px;
+  --bestseller-heading-size-mobile: {{ section.settings.heading_font_size_mobile }}px;
+  --bestseller-tab-size: {{ section.settings.tab_font_size }}px;
+  --bestseller-tab-size-mobile: {{ section.settings.tab_font_size_mobile }}px;
+  --bestseller-link-size: {{ section.settings.link_font_size }}px;
   --bc-mobile-per-view: {{ mobile_per_view }};
   --bc-per-view-current: {{ per_view_full }};
   padding-top: {{ mobile_padding_top }}px;
@@ -144,9 +149,9 @@
 .bestseller-collection__heading h2 {
   font-family: var(--font-heading--family);
   color: #2A2A2A;
-  font-size: 20px;
-  line-height: 23px;
-  letter-spacing: -0.4px;
+  font-size: var(--bestseller-heading-size-mobile, 20px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-weight: 400;
 }
 
@@ -190,8 +195,8 @@
   background: none;
   font-family: var(--font-body--family);
   color: #2A2A2A;
-  font-size: 12px;
-  line-height: 14.4px;
+  font-size: var(--bestseller-tab-size-mobile, 12px);
+  line-height: 1.2;
   font-weight: 400;
   cursor: pointer;
   white-space: nowrap;
@@ -218,9 +223,9 @@
 .bestseller-collection__link a {
   font-family: var(--font-body--family);
   color: #CFC8BC;
-  font-size: 18px;
-  line-height: 21.6px;
-  letter-spacing: -0.36px;
+  font-size: var(--bestseller-link-size, 18px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   font-weight: 400;
   text-decoration: none;
   white-space: nowrap;
@@ -322,10 +327,11 @@
     display: none;
   }
 
+  /* Stacked tabs keep the link at 7/9 of the Link size setting (14px at the 18px default) */
   .bestseller-collection--tabs-stacked .bestseller-collection__link a {
-    font-size: 14px;
-    line-height: 16.8px;
-    letter-spacing: -0.28px;
+    font-size: calc(var(--bestseller-link-size, 18px) * 7 / 9);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   /* The bar starts in line with the content and runs flush to the screen edge on the end side,
@@ -391,16 +397,16 @@
   }
 
   .bestseller-collection__heading h2 {
-    font-size: 34px;
+    font-size: var(--bestseller-heading-size, 34px);
     line-height: normal;
-    letter-spacing: -1.02px;
+    letter-spacing: -0.03em;
   }
 
   .bestseller-collection__tab {
     padding: 12px 16px;
-    font-size: 16px;
-    line-height: 19.2px;
-    letter-spacing: -0.32px;
+    font-size: var(--bestseller-tab-size, 16px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   .bestseller-collection__actions {
@@ -901,6 +907,60 @@
       "step": 4,
       "unit": "px",
       "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading size (Mobile)",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "tab_font_size",
+      "label": "Tab size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "tab_font_size_mobile",
+      "label": "Tab size (Mobile)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "link_font_size",
+      "label": "Link size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
     }
   ],
   "blocks": [

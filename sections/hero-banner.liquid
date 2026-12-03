@@ -26,6 +26,13 @@
 
 <style>
 #shopify-section-{{ section.id }} {
+  --hero-banner-eyebrow-size: {{ section.settings.eyebrow_font_size }}px;
+  --hero-banner-eyebrow-size-mobile: {{ section.settings.eyebrow_font_size_mobile }}px;
+  --hero-banner-heading-size: {{ section.settings.heading_font_size }}px;
+  --hero-banner-heading-size-mobile: {{ section.settings.heading_font_size_mobile }}px;
+  --hero-banner-text-size: {{ section.settings.text_font_size }}px;
+  --hero-banner-text-size-mobile: {{ section.settings.text_font_size_mobile }}px;
+  --hero-banner-button-size: {{ section.settings.button_font_size }}px;
   --hero-height-mobile: {{ mobile_height }}px;
   --hero-height-desktop: {{ desktop_height }}px;
   padding-top: {{ mobile_padding_top }}px;
@@ -224,8 +231,8 @@ body:has(#header-component[transparent]):has(#header-group .announcement-bar)
 .hero-banner__eyebrow p {
   font-family: var(--font-body--family);
   color: #ffffff;
-  font-size: 12px;
-  line-height: 14.4px;
+  font-size: var(--hero-banner-eyebrow-size-mobile, 12px);
+  line-height: 1.2;
   font-weight: 400;
   text-transform: uppercase;
 }
@@ -239,9 +246,9 @@ body:has(#header-component[transparent]):has(#header-group .announcement-bar)
   font-family: var(--font-heading--family);
   color: #ffffff;
   font-variant-numeric: lining-nums proportional-nums;
-  font-size: 28px;
-  line-height: 25.48px;
-  letter-spacing: -0.56px;
+  font-size: var(--hero-banner-heading-size-mobile, 28px);
+  line-height: 0.91;
+  letter-spacing: -0.02em;
   font-weight: 400;
 }
 
@@ -253,7 +260,7 @@ body:has(#header-component[transparent]):has(#header-group .announcement-bar)
 .hero-banner__description p {
   font-family: var(--font-body--family);
   color: #ffffff;
-  font-size: 14px;
+  font-size: var(--hero-banner-text-size-mobile, 14px);
   line-height: 1.5;
   font-weight: 400;
 }
@@ -283,9 +290,9 @@ body:has(#header-component[transparent]):has(#header-group .announcement-bar)
   border: 1px solid #ffffff;
   border-radius: 0;
   font-family: var(--font-body--family);
-  font-size: 12px;
-  line-height: 14.4px;
-  letter-spacing: 1.8px;
+  font-size: var(--hero-banner-button-size, 12px);
+  line-height: 1.2;
+  letter-spacing: 0.15em;
   font-weight: 400;
   text-align: center;
   text-transform: uppercase;
@@ -402,15 +409,15 @@ body:has(#header-component[transparent]):has(#header-group .announcement-bar)
   }
 
   .hero-banner__eyebrow p {
-    font-size: 20px;
-    line-height: 24px;
-    letter-spacing: 1.6px;
+    font-size: var(--hero-banner-eyebrow-size, 14px);
+    line-height: 1.2;
+    letter-spacing: 0.08em;
   }
 
   .hero-banner__heading h2 {
-    font-size: 52px;
-    line-height: 47.32px;
-    letter-spacing: -1.04px;
+    font-size: var(--hero-banner-heading-size, 52px);
+    line-height: 0.91;
+    letter-spacing: -0.02em;
   }
 
   .hero-banner__description {
@@ -418,8 +425,8 @@ body:has(#header-component[transparent]):has(#header-group .announcement-bar)
   }
 
   .hero-banner__description p {
-    font-size: 16px;
-    line-height: 19.2px;
+    font-size: var(--hero-banner-text-size, 16px);
+    line-height: 1.2;
   }
 
   .hero-banner__buttons {
@@ -976,6 +983,80 @@ body:has(#header-component[transparent]):has(#header-group .announcement-bar)
       "step": 4,
       "unit": "px",
       "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size",
+      "label": "Eyebrow size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size_mobile",
+      "label": "Eyebrow size (Mobile)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading size (Mobile)",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "text_font_size",
+      "label": "Description size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_font_size_mobile",
+      "label": "Description size (Mobile)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button text size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
     }
   ],
   "blocks": [

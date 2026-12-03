@@ -823,8 +823,10 @@
     border-bottom-color: var(--border-bottom-color-mobile);
   }
 
-  /* Hide the divider over the hero until the transparent header turns solid */
-  #header-component[transparent]:not([data-sticky-state='active']):not(:hover):not(:focus-within) .header__row--top {
+  /* Show the divider under the header only while a dropdown menu is open, not at rest or while
+     scrolling. The border keeps its width so the header height and submenu offset don't shift. */
+  #header-component:not(:has(header-menu[aria-expanded='true']))
+    :is(.header__row--top:not(.divider--page-width), .header__row--top.divider--page-width .header__columns) {
     border-bottom-color: transparent;
   }
 

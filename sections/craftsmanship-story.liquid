@@ -11,6 +11,13 @@
 
 <style>
 #shopify-section-{{ section.id }} {
+  --craftsmanship-tab-size: {{ section.settings.tab_font_size }}px;
+  --craftsmanship-heading-size: {{ section.settings.heading_font_size }}px;
+  --craftsmanship-heading-size-mobile: {{ section.settings.heading_font_size_mobile }}px;
+  --craftsmanship-text-size: {{ section.settings.text_font_size }}px;
+  --craftsmanship-text-size-mobile: {{ section.settings.text_font_size_mobile }}px;
+  --craftsmanship-link-size: {{ section.settings.link_font_size }}px;
+  --craftsmanship-link-size-mobile: {{ section.settings.link_font_size_mobile }}px;
   --cs-padding-top: {{ mobile_padding_top }}px;
   --cs-padding-bottom: {{ mobile_padding_bottom }}px;
 }
@@ -83,9 +90,9 @@
   background: none;
   font-family: var(--font-body--family);
   color: #2A2A2A;
-  font-size: 18px;
-  line-height: 21.6px;
-  letter-spacing: -0.36px;
+  font-size: var(--craftsmanship-tab-size, 18px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
@@ -121,9 +128,9 @@
 .craftsmanship-story__heading h2 {
   font-family: var(--font-heading--family);
   color: #2A2A2A;
-  font-size: 24px;
-  line-height: 33.6px;
-  letter-spacing: -0.48px;
+  font-size: var(--craftsmanship-heading-size-mobile, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   font-weight: 400;
 }
 
@@ -138,8 +145,8 @@
 .craftsmanship-story__text p {
   font-family: var(--font-body--family);
   color: #2A2A2A;
-  font-size: 16px;
-  line-height: 22.4px;
+  font-size: var(--craftsmanship-text-size-mobile, 16px);
+  line-height: 1.4;
   font-weight: 400;
 }
 
@@ -153,8 +160,8 @@
   border-bottom: 2px solid currentColor;
   font-family: var(--font-body--family);
   color: #2A2A2A;
-  font-size: 14px;
-  line-height: 16.8px;
+  font-size: var(--craftsmanship-link-size-mobile, 14px);
+  line-height: 1.2;
   font-weight: 400;
   text-transform: uppercase;
   text-decoration: none;
@@ -289,9 +296,9 @@
   }
 
   .craftsmanship-story__heading h2 {
-    font-size: 40px;
-    line-height: 48px;
-    letter-spacing: -0.8px;
+    font-size: var(--craftsmanship-heading-size, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   .craftsmanship-story__text {
@@ -299,8 +306,8 @@
   }
 
   .craftsmanship-story__text p {
-    font-size: 18px;
-    line-height: 25.2px;
+    font-size: var(--craftsmanship-text-size, 18px);
+    line-height: 1.4;
   }
 
   .craftsmanship-story__link {
@@ -310,8 +317,8 @@
   .craftsmanship-story__link a {
     padding-block-end: 3px;
     border-bottom-width: 1px;
-    font-size: 16px;
-    line-height: 19.2px;
+    font-size: var(--craftsmanship-link-size, 16px);
+    line-height: 1.2;
   }
 
   .craftsmanship-story__media {
@@ -743,6 +750,80 @@
       "step": 4,
       "unit": "px",
       "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "tab_font_size",
+      "label": "Tab size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading size (Mobile)",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "text_font_size",
+      "label": "Text size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_font_size_mobile",
+      "label": "Text size (Mobile)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "link_font_size",
+      "label": "Link size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "link_font_size_mobile",
+      "label": "Link size (Mobile)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 14
     }
   ],
   "blocks": [
