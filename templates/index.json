@@ -24,7 +24,7 @@
             "button_1_label": "Shop Pocket Squares",
             "button_1_link": "shopify://collections/all-pocket-squares",
             "button_2_label": "OUR STORY",
-            "button_2_link": "shopify://collections/all"
+            "button_2_link": "shopify://pages/about-us"
           }
         },
         "slide_eyHFK8": {
@@ -79,7 +79,14 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
+        "mobile_padding_bottom": 0,
+        "eyebrow_font_size": 14,
+        "eyebrow_font_size_mobile": 12,
+        "heading_font_size": 52,
+        "heading_font_size_mobile": 28,
+        "text_font_size": 16,
+        "text_font_size_mobile": 14,
+        "button_font_size": 12
       }
     },
     "trust_bar_3Qc7LM": {
@@ -136,7 +143,9 @@
         "padding_top": 32,
         "padding_bottom": 32,
         "mobile_padding_top": 16,
-        "mobile_padding_bottom": 16
+        "mobile_padding_bottom": 16,
+        "title_font_size": 14,
+        "title_font_size_mobile": 12
       }
     },
     "bestseller_collection_Y8hU98": {
@@ -153,7 +162,7 @@
           "type": "tab",
           "settings": {
             "label": "Women's",
-            "collection": "best-sellers"
+            "collection": "best-sellers-copy"
           }
         }
       },
@@ -175,7 +184,12 @@
         "padding_top": 64,
         "padding_bottom": 64,
         "mobile_padding_top": 40,
-        "mobile_padding_bottom": 40
+        "mobile_padding_bottom": 40,
+        "heading_font_size": 34,
+        "heading_font_size_mobile": 20,
+        "tab_font_size": 16,
+        "tab_font_size_mobile": 12,
+        "link_font_size": 18
       }
     },
     "featured_collections_4eAEhj": {
@@ -212,7 +226,9 @@
         "padding_top": 40,
         "padding_bottom": 0,
         "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
+        "mobile_padding_bottom": 0,
+        "title_font_size": 24,
+        "title_font_size_mobile": 20
       }
     },
     "bestseller_collection_aVEedC": {
@@ -283,7 +299,12 @@
         "padding_top": 64,
         "padding_bottom": 64,
         "mobile_padding_top": 40,
-        "mobile_padding_bottom": 40
+        "mobile_padding_bottom": 40,
+        "heading_font_size": 34,
+        "heading_font_size_mobile": 20,
+        "tab_font_size": 16,
+        "tab_font_size_mobile": 12,
+        "link_font_size": 18
       }
     },
     "craftsmanship_story_qdbRFV": {
@@ -297,7 +318,7 @@
             "heading": "<h2>Carved by <em>hand</em>. Made to <em>last</em>.</h2>",
             "text": "<p>Each design begins as an original carving by Jose Balli, then is cast in solid metal and finished by hand in our New Orleans studio.</p>",
             "link_label": "How it’s made",
-            "link": "shopify://pages/about-us",
+            "link": "shopify://pages/how-its-made",
             "side_media_type": "video",
             "side_image": "shopify://shop_images/our-process__right-image.png",
             "side_video": "shopify://files/videos/Jose Pocket Square Pitch - Compliments Guaranteed-1.mp4",
@@ -315,7 +336,7 @@
             "heading": "<h2><em>One </em>family.<br/><em>One </em>studio.</h2>",
             "text": "<p>Original jewelry, inspired by Louisiana and handcrafted in New Orleans. A family tradition built on creativity. craftsmanship. and a love for where we come from.</p>",
             "link_label": "meet the balli family",
-            "link": "shopify://pages/press",
+            "link": "shopify://pages/about-us",
             "side_media_type": "video",
             "side_image": "shopify://shop_images/HorsePocketSquare-WhiteBronze-Wornonamodelatthederby.png",
             "side_video": "shopify://files/videos/copy_63EFD03E-0658-489F-840F-2EF1081002FB2.mov",
@@ -338,7 +359,14 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "mobile_padding_top": 20,
-        "mobile_padding_bottom": 20
+        "mobile_padding_bottom": 20,
+        "tab_font_size": 18,
+        "heading_font_size": 40,
+        "heading_font_size_mobile": 24,
+        "text_font_size": 18,
+        "text_font_size_mobile": 16,
+        "link_font_size": 16,
+        "link_font_size_mobile": 14
       }
     },
     "signature_style_m77zCC": {
@@ -383,7 +411,14 @@
         "padding_top": 40,
         "padding_bottom": 0,
         "mobile_padding_top": 40,
-        "mobile_padding_bottom": 0
+        "mobile_padding_bottom": 0,
+        "eyebrow_font_size": 16,
+        "eyebrow_font_size_mobile": 14,
+        "heading_font_size": 34,
+        "heading_font_size_mobile": 24,
+        "text_font_size": 14,
+        "text_font_size_mobile": 16,
+        "button_font_size": 12
       }
     },
     "how_work_iinxri": {
@@ -392,7 +427,11 @@
         "step_LE6amj": {
           "type": "step",
           "settings": {
+            "media_type": "image",
             "image": "shopify://shop_images/how-it-works__step-1.png",
+            "video_url": "",
+            "video_muted": true,
+            "video_autoplay": false,
             "title": "Snap",
             "description": "Attach design to the magnetic insert."
           }
@@ -400,7 +439,11 @@
         "step_EWBGAd": {
           "type": "step",
           "settings": {
+            "media_type": "image",
             "image": "shopify://shop_images/how-it-works__step-2.png",
+            "video_url": "",
+            "video_muted": true,
+            "video_autoplay": false,
             "title": "Slide",
             "description": "Place into your pocket and adjust."
           }
@@ -408,7 +451,11 @@
         "step_zCd3wT": {
           "type": "step",
           "settings": {
+            "media_type": "image",
             "image": "shopify://shop_images/how-it-works__step-3.png",
+            "video_url": "",
+            "video_muted": true,
+            "video_autoplay": false,
             "title": "Stand Out",
             "description": "Enjoy a finishing touch that gets noticed."
           }
@@ -466,7 +513,14 @@
         "padding_top": 64,
         "padding_bottom": 64,
         "mobile_padding_top": 40,
-        "mobile_padding_bottom": 40
+        "mobile_padding_bottom": 40,
+        "eyebrow_font_size": 16,
+        "eyebrow_font_size_mobile": 14,
+        "heading_font_size": 34,
+        "heading_font_size_mobile": 18,
+        "label_font_size": 16,
+        "label_font_size_mobile": 12,
+        "button_font_size": 12
       }
     },
     "shop_gift_m8JY9W": {
@@ -527,7 +581,13 @@
         "padding_top": 64,
         "padding_bottom": 64,
         "mobile_padding_top": 40,
-        "mobile_padding_bottom": 40
+        "mobile_padding_bottom": 40,
+        "heading_font_size": 34,
+        "heading_font_size_mobile": 20,
+        "card_title_font_size": 24,
+        "card_title_font_size_mobile": 14,
+        "card_button_font_size": 14,
+        "card_button_font_size_mobile": 11
       }
     },
     "question_answer_f8jz87": {
@@ -584,7 +644,13 @@
         "padding_top": 56,
         "padding_bottom": 56,
         "mobile_padding_top": 48,
-        "mobile_padding_bottom": 48
+        "mobile_padding_bottom": 48,
+        "heading_font_size": 34,
+        "heading_font_size_mobile": 20,
+        "question_font_size": 16,
+        "question_font_size_mobile": 14,
+        "answer_font_size": 14,
+        "answer_font_size_mobile": 13
       }
     },
     "guarantee_bar_CqJNCw": {
@@ -631,7 +697,10 @@
         "padding_top": 38,
         "padding_bottom": 38,
         "mobile_padding_top": 48,
-        "mobile_padding_bottom": 48
+        "mobile_padding_bottom": 48,
+        "title_font_size": 12,
+        "text_font_size": 13,
+        "link_font_size": 11
       }
     }
   },

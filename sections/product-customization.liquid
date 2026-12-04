@@ -64,6 +64,24 @@
     assign add_to_cart_text = sold_out_text
   endif
 
+  # The button reads "$550 | Add to bag". Prices use the store's money format without trailing zeros,
+  # like the product page. The label stays the button's only direct text node, which the script
+  # below and the add-to-cart component rely on when they swap the label.
+  assign current_price = current_variant.price | money_without_trailing_zeros
+  capture button_content
+    echo '<span class="product-customization__price" data-button-price'
+    if current_variant == blank
+      echo ' hidden'
+    endif
+    echo '>' | append: current_price | append: '</span>'
+    echo '<span class="product-customization__price-divider" aria-hidden="true" data-button-price-divider'
+    if current_variant == blank
+      echo ' hidden'
+    endif
+    echo '>|</span>'
+    echo add_to_cart_text
+  endcapture
+
   assign design_name = 'Design-' | append: section.id
   assign finish_name = 'Finish-' | append: section.id
   assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id
@@ -345,6 +363,20 @@
   text-transform: uppercase;
 }
 
+.product-customization__price,
+.product-customization__price-divider {
+  white-space: nowrap;
+}
+
+.product-customization__price[hidden],
+.product-customization__price-divider[hidden] {
+  display: none;
+}
+
+.product-customization__price-divider {
+  margin-inline: 8px;
+}
+
 .product-customization__form .add-to-cart-icon--arrow {
   width: 14px;
   margin-inline-start: 12px;
@@ -589,7 +621,7 @@
                 show_icon: true,
                 icon: 'arrow',
                 product: current_product,
-                add_to_cart_text: add_to_cart_text
+                add_to_cart_text: button_content
               %}
             </div>
           {%- endform -%}
@@ -643,6 +675,7 @@
                     "id": {{ variant.id | json }},
                     "title": {{ variant.title | json }},
                     "available": {{ variant.available | json }},
+                    "price": {{ variant.price | money_without_trailing_zeros | json }},
                     "swatch": {{ variant_swatch | strip | json }},
                     "quantityMin": {{ variant.quantity_rule.min | default: 1 | json }},
                     "image": {% if variant_media != blank %}{
@@ -848,6 +881,16 @@
           (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
         );
         if (textNode) textNode.textContent = label;
+
+        // Price comes formatted from Liquid in the store's currency; hide it when there is no variant.
+        const price = button.querySelector('[data-button-price]');
+        const divider = button.querySelector('[data-button-price-divider]');
+        const hasPrice = Boolean(variant.id && variant.price);
+        if (price) {
+          price.textContent = hasPrice ? variant.price : '';
+          price.hidden = !hasPrice;
+        }
+        if (divider) divider.hidden = !hasPrice;
       }
 
       /** Returns a cached loader that fetches the same candidate the hero image would pick. */
