@@ -14,43 +14,10 @@
     "header_announcements_hiMJhT": {
       "type": "header-announcements",
       "blocks": {
-        "announcement_4cCXid": {
-          "type": "_announcement",
-          "name": "t:names.announcement",
-          "settings": {
-            "text": "Cyber Monday: <a href=\"/collections/cyber-monday\" title=\"Cyber Monday\">20% Off Select Pendants</a>",
-            "link": "shopify://collections/cyber-monday",
-            "font": "var(--font-body--family)",
-            "font_size": "0.6875rem",
-            "font_size_desktop": "0.875rem",
-            "weight": "500",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": ""
-          },
-          "blocks": {}
-        },
-        "announcement_JDVe8t": {
-          "type": "_announcement",
-          "name": "t:names.announcement",
-          "settings": {
-            "text": "Order by Dec 2 for Christmas Delivery.",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "0.6875rem",
-            "font_size_desktop": "0.875rem",
-            "weight": "500",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": "{{ settings.color_palette.background }}"
-          },
-          "blocks": {}
-        },
         "announcement_Mp93PY": {
           "type": "_announcement",
-          "disabled": true,
           "settings": {
-            "text": "Get 10% Off Your First Order. <a href=\"/account\" title=\"/account\">Sign Up</a>",
+            "text": "Get 10% Off Your First Order | <a href=\"/account\" title=\"/account\">Sign Up</a>",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "0.6875rem",
@@ -61,18 +28,33 @@
             "text_color": "#ffffff"
           },
           "blocks": {}
+        },
+        "announcement_4cCXid": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "Gifts with Meaning |&nbsp;<span style=\"text-decoration:underline\">Shop Best Sellers</span>",
+            "link": "shopify://collections/best-sellers",
+            "font": "var(--font-body--family)",
+            "font_size": "0.6875rem",
+            "font_size_desktop": "0.875rem",
+            "weight": "500",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": ""
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "announcement_4cCXid",
-        "announcement_JDVe8t",
-        "announcement_Mp93PY"
+        "announcement_Mp93PY",
+        "announcement_4cCXid"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
         "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.color3 }}",
+        "background_color": "{{ settings.color_palette.foreground }}",
         "divider_width": 0,
         "divider_color": "",
         "padding-block-start": 12,
